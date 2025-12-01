@@ -1,1 +1,1 @@
-
+console.log("Content script loaded");function o(){return new URLSearchParams(window.location.search).get("v")}function n(){const e=o();return console.log("videoId:",e),"Example Game Title"}console.log("Current video ID:",o());export{n as i};

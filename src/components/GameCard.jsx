@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import { LiaSteam } from 'react-icons/lia'
 import StarButton from './StarButton'
 
-export default function GameCard() {
-   const [game, setGame] = useState('Skyrim')
 
+
+export default function GameCard({ game }) {
    function wishlistOnSteam() {
       console.log(`Wishlist ${game} on Steam!`)
    }
@@ -19,7 +18,7 @@ export default function GameCard() {
             <LiaSteam size={33} color="#c5c7c9" />
          </a>
 
-         <a className="cursor-pointer text-blue-500 ml-2 mr-4"> {game} </a>
+         <a className="cursor-pointer text-blue-500 ml-2 mr-2"> {game} </a>
 
          <StarButton wishlistONsteam={wishlistOnSteam} />
       </div>
