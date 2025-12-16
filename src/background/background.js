@@ -1,4 +1,3 @@
-import { YOUTUBE_API_KEY } from '../consts/consts'
 import { GoogleGenAI } from '@google/genai'
 
 const ai = new GoogleGenAI({})
@@ -50,7 +49,7 @@ async function identifyGameFromTitle(videoTitle) {
 
 async function getVideoById(videoId) {
    const partsToRetrieve = 'snippet,contentDetails,statistics'
-   const url = `https://www.googleapis.com/youtube/v3/videos?id=${videoId}&part=${partsToRetrieve}&key=${YOUTUBE_API_KEY}`
+   const url = `https://www.googleapis.com/youtube/v3/videos?id=${videoId}&part=${partsToRetrieve}&key=${}`
    console.log(`Fetching video data from URL: ${url}`)
 
    try {
