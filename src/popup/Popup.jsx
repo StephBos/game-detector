@@ -1,15 +1,36 @@
 import GameCard from '../components/GameCard.jsx'
 import DetectGameButton from '../components/DetectGameButton.jsx'
-import { identifyGame } from '../content/content'
 import { useState } from 'react'
 
 export default function Popup() {
    const [detectedGame, setDetectedGame] = useState(null)
 
-   function fetchGameData() {
-      const identifiedGame = identifyGame()
-      setDetectedGame(identifiedGame)
-      return
+   async function fetchGameData() {
+      const [tab] = await chrome.tabs.query({ 
+                active: true, 
+                currentWindow: true 
+            });
+
+            if (!tab || !tab.id) {
+                setTitle("Could not get active tab.");
+                return;
+            }
+
+            // Step B: Send the message to the content script in that tab
+            try {
+                const videoTitleResponse = await chrome.tabs.sendMessage(tab.id, { 
+                    type: 'VIDEO_DETECTED' 
+                });
+
+                if(videoTitleResponse && videoTitleResponse.gameTitle) {
+                    setDetectedGame(videoTitleResponse.gameTitle);
+                } else {
+                    setDetectedGame("No game title found on this page.");
+                }
+            } catch (error) {
+                setDetectedGame("Error communicating with content script.");
+                console.error(error);
+            }
    }
 
    return (
